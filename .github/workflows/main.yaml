@@ -6,6 +6,9 @@ name: main
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   # Detect changes
   changes:
