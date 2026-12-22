@@ -39,3 +39,11 @@ clean-all:
 .PHONY: test
 test: $(VENDOR_DIR)
 	go test -v -timeout 30s ./...
+
+# Workflow actions are locked in .github/workflows/actions.lock. After a
+# `uses:` line changes, run `make lock-actions` and commit the lockfile with
+# the change. It needs the GitHub CLI extension:
+#   gh extension install github/gh-actions-lock
+.PHONY: lock-actions
+lock-actions:
+	gh actions-lock

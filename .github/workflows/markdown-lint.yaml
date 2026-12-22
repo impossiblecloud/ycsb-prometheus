@@ -3,15 +3,20 @@ name: Lint Markdown files
 on:
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
     - name: Check out code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v4.4.0
+      with:
+        persist-credentials: false
 
     - name: Lint Markdown files
-      uses: avto-dev/markdown-lint@v1
+      uses: avto-dev/markdown-lint@v1.5.0
       with:
         config: '.markdownlint.json'
         args: '**/*.md .github/**/*.md'

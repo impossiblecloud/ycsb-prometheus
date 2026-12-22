@@ -6,6 +6,9 @@ name: main
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   # Detect changes
   changes:
@@ -18,7 +21,7 @@ jobs:
       go: ${{ steps.changes.outputs.go }}
       markdown: ${{ steps.changes.outputs.markdown }}
     steps:
-      - uses: dorny/paths-filter@v3
+      - uses: dorny/paths-filter@v3.0.4
         id: changes
         with:
           filters: |
